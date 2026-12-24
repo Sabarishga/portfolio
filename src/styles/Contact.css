@@ -1,0 +1,26 @@
+.contact__text {
+  margin-top: 12px;
+  color: var(--color-text-muted);
+}
+
+.contact__list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.contact__list li:first-child {
+  padding-top: 0;
+}
+
+.contact__label {
+  font-weight: 600;
+}
+
+.contact__email {
+  align-items: center;
+}

@@ -1,0 +1,110 @@
+.layer-stack {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 1 / 0.79;
+  perspective: 1500px;
+  user-select: none;
+}
+
+.layer-stack__rig {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(56deg) rotateZ(-36deg);
+}
+
+.layer,
+.layer-stack__shadow {
+  position: absolute;
+  top: 17cqw;
+  left: 15cqw;
+  width: 70cqw;
+  height: 44cqw;
+}
+
+.layer {
+  --depth: 0;
+  overflow: hidden;
+  border: 0.3cqw solid #cbd5e1;
+  border-radius: 1.4cqw;
+  font-size: 2.1cqw;
+  line-height: 1.4;
+  transform: translateZ(calc(var(--depth) * 13cqw));
+  animation: layer-lift 1s ease-out backwards;
+}
+
+.layer-stack__shadow {
+  border-radius: 2cqw;
+  background: rgba(15, 23, 42, 0.15);
+  transform: translateZ(-18cqw) translate(-3cqw, 4cqw);
+}
+
+.layer__title {
+  display: block;
+  margin-bottom: 1.4cqw;
+  font-size: 3.4cqw;
+  font-weight: 700;
+}
+
+/* Top layer: the app's interface */
+.layer--ui {
+  --depth: 1;
+  background: #ffffff;
+}
+
+.layer--ui img {
+  width: 100%;
+}
+
+/* Middle layer: the Express API */
+.layer--api {
+  padding: 2.6cqw;
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.layer--api li {
+  display: flex;
+  gap: 2cqw;
+  padding: 0.9cqw 0;
+  border-top: 0.2cqw solid rgba(255, 255, 255, 0.25);
+  white-space: nowrap;
+}
+
+.layer__method {
+  width: 8cqw;
+  font-weight: 700;
+}
+
+/* Bottom layer: the MongoDB models */
+.layer--db {
+  --depth: -1;
+  padding: 2.6cqw;
+  background: #1e293b;
+  color: #e2e8f0;
+}
+
+.layer__models {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.6cqw;
+}
+
+.layer__models > span {
+  padding: 1.5cqw;
+  border-radius: 0.8cqw;
+  background: #334155;
+}
+
+.layer__model-name {
+  display: block;
+  color: #ffffff;
+  font-size: 2.5cqw;
+  font-weight: 700;
+}
+
+@keyframes layer-lift {
+  from {
+    transform: translateZ(0);
+  }
+}

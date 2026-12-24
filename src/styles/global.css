@@ -1,0 +1,178 @@
+:root {
+  color-scheme: light;
+  --color-bg: #ffffff;
+  --color-text: #1f2937;
+  --color-text-muted: #5b6472;
+  --color-border: #e5e7eb;
+  --color-primary: #2563eb;
+  --color-on-primary: #ffffff;
+  --color-button-hover: #ffb366;
+  --color-button-active: #ff8a1f;
+  --color-on-button: #1a0f00;
+  --font: 'Poppins', 'Segoe UI', Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-bg: #0f172a;
+    --color-text: #e5e7eb;
+    --color-text-muted: #a3acb9;
+    --color-border: #334155;
+    --color-primary: #ff8a1f;
+    --color-on-primary: #0f172a;
+  }
+}
+
+ /* ---------- Base ----------  */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: 16px/1.6 var(--font);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: clamp(32px, 5vw, 44px);
+}
+
+h2 {
+  font-size: clamp(26px, 4vw, 32px);
+}
+
+h3 {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--color-primary);
+  overflow-wrap: anywhere;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* ---------- Layout helpers ---------- */
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.section {
+  padding: 64px 20px;
+  border-top: 1px solid var(--color-border);
+}
+
+.two-column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+
+/* ---------- Buttons ---------- */
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid var(--color-primary);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-primary);
+  font: 500 15px/1.2 var(--font);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* Light orange on hover */
+@media (hover: hover) {
+  .btn:hover {
+    border-color: var(--color-button-hover);
+    background: var(--color-button-hover);
+    color: var(--color-on-button);
+  }
+}
+
+/* Bright orange while the button is being clicked */
+.btn:active {
+  border-color: var(--color-button-active);
+  background: var(--color-button-active);
+  color: var(--color-on-button);
+}
+
+@media (max-width: 860px) {
+  .two-column {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
